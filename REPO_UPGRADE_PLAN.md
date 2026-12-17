@@ -355,6 +355,31 @@ Most already score 90–100; apply the same baseline only where findings exist.
 | **Did add CONTRIBUTING/CHANGELOG** improve docs | Missing | All baseline docs present | **did add docs improve scanner grade from B to A** |
 | **Did add TypeScript strict + npm audit** improve code quality | Basic typecheck | Full quality gate | **did add quality gates improve defect detection** |
 
+### Go_Advance (Go, score 50/D → 100/A) ✅ COMPLETED
+
+| Metric | Before | After | Delta |
+|---|---|---|---|
+| **Scanner Score** | 50/100 (D) | 100/100 (A) | **+50** |
+| **Grade** | D | A | +3 |
+| **P0 Findings** | 0 | 0 | — |
+| **P1 Findings** | 5 | 0 | -5 |
+| **P2 Findings** | 5 | 0 | -5 |
+| **License** | Missing | GPL-3.0-or-later | ✅ |
+| **CI/CD** | Missing | GitHub Actions (build, test, vet, staticcheck, govulncheck, Docker) | ✅ |
+| **Tests** | None | Basic test added | ✅ |
+| **Docker** | Dockerfile only | + .dockerignore at repo root + subdir | ✅ |
+| **Security** | Missing | OWASP.md, SECURITY.md, CONTRIBUTING.md, CHANGELOG.md | ✅ |
+
+#### Benchmark & Improvement Log (Go_Advance)
+
+| Change | Before | After | Improvement |
+|---|---|---|---|
+| **Did add CI at repo root** improve CI execution | No CI workflow | Build, test (race), vet, staticcheck, govulncheck, Docker | **did add CI improve CI from 0% to 100% execution** |
+| **Did add LICENSE + .gitignore + .dockerignore** improve compliance | Missing | All baseline files present | **did add baseline files improve scanner grade from D to A** |
+| **Did add staticcheck + govulncheck** improve code quality | No static analysis | Static analysis in CI | **did add static analysis catch Go bugs before production** |
+| **Did add basic test** improve regression safety | No tests | Basic test infrastructure | **did add tests improve regression safety** |
+| **Did remove large binary from git** improve repo hygiene | 7MB binary tracked | Binary removed from history | **did remove binary improve repo size and hygiene** |
+
 ## Non-Rust repositories — ordered execution queue (72)
 
 | Order | Repo | Vis | Lang | Detected | Baseline | Grade | Findings to close | Domain / action | Deploy target |
@@ -369,7 +394,8 @@ Most already score 90–100; apply the same baseline only where findings exist.
 | 8 | [NeuroForge-3D](https://github.com/ARtorias742/NeuroForge-3D) | PRIVATE | TypeScript | web, 3D | **93/100** | **A** | **DONE** | web app / 3D frontend | Vercel/Cloudflare Pages |
 | 9 | [EngiKit-3D](https://github.com/ARtorias742/EngiKit-3D) | PRIVATE | TypeScript | web, 3D | **93/100** | **A** | **DONE** | web app / 3D frontend | Vercel/Cloudflare Pages |
 | 10 | [SysForge-3D](https://github.com/ARtorias742/SysForge-3D) | PRIVATE | TypeScript | web, 3D | **93/100** | **A** | **DONE** | web app / 3D frontend | Vercel/Cloudflare Pages |
-| ... | (62 more repos) | | | | | | | | |
+| 11 | [Go_Advance](https://github.com/ARtorias742/Go_Advance) | PUBLIC | Go | cli-library | **100/100** | **A** | **DONE** | Go backend / learning project | Docker + Fly.io/Render free-tier |
+| ... | (61 more repos) | | | | | | | | |
 
 > Full table available in the original plan. This shows the top 10 priority repos after Portfolio_website.
 
