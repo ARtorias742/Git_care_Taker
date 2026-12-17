@@ -186,6 +186,27 @@ Most already score 90–100; apply the same baseline only where findings exist.
 | **Did add health check flag** improve orchestration readiness | No health endpoint | `--health-check` JSON flag for Docker/K8s | **did add health check improve deployability for orchestration** |
 | **Did add ruff/mypy/bandit/codespell** improve code quality | Basic linting | Full quality gate (ruff, mypy, bandit, pip-audit, codespell) | **did add quality gates improve defect detection** |
 
+### brain_connectivity_analysis (Python, score 86/B → 100/A) ✅ COMPLETED
+
+| Metric | Before | After | Delta |
+|---|---|---|---|
+| **Scanner Score** | 86/100 (B) | 100/100 (A) | **+14** |
+| **Grade** | B | A | +1 |
+| **P0 Findings** | 0 | 0 | — |
+| **P1 Findings** | 2 | 0 | -2 |
+| **P2 Findings** | 0 | 0 | — |
+| **License** | GPL-3.0 | GPL-3.0 | ✅ |
+| **CI/CD** | Nested (never ran) | GitHub Actions at repo root (ruff, mypy, bandit, pip-audit, pytest, codespell) | ✅ |
+| **Docker** | Dockerfile only | Multi-stage + .dockerignore | ✅ |
+
+#### Benchmark & Improvement Log (brain_connectivity_analysis)
+
+| Change | Before | After | Improvement |
+|---|---|---|---|
+| **Did move CI to repo root** improve CI execution | Nested workflow (dead) | Root workflow runs on every PR | **did fix CI location improve CI from 0% to 100% execution** |
+| **Did add .dockerignore** improve Docker builds | No .dockerignore | Build context excludes data/models/secrets | **did add .dockerignore improve build speed and security** |
+| **Did add ruff/mypy/bandit/codespell** improve code quality | Basic linting | Full quality gate | **did add quality gates improve defect detection** |
+
 ## Non-Rust repositories — ordered execution queue (72)
 
 | Order | Repo | Vis | Lang | Detected | Baseline | Grade | Findings to close | Domain / action | Deploy target |
@@ -193,7 +214,7 @@ Most already score 90–100; apply the same baseline only where findings exist.
 | 1 | [Portfolio_website](https://github.com/ARtorias742/Portfolio_website) | PRIVATE | TypeScript | — | 34/100 | D | **DONE** | web app / 3D frontend | Docker + Fly.io/Render free-tier |
 | 2 | [Distributed-trading-platform-](https://github.com/ARtorias742/Distributed-trading-platform-) | PUBLIC | Go | backend | **100/100** | **A** | **DONE** | backend/distributed trading service | Docker + Fly.io/Render free-tier |
 | 3 | [BCI_Motor_Control](https://github.com/ARtorias742/BCI_Motor_Control) | PUBLIC | Python | ai-ml, cli-library | **97/100** | **A** | **DONE** | AI/ML research + data science | Hugging Face Spaces or Docker |
-| 4 | [brain_connectivity_analysis](https://github.com/ARtorias742/brain_connectivity_analysis) | PUBLIC | Python | ai-ml | 86/100 | B | no-ci, no-health-endpoint | AI/ML research + data science | Hugging Face Spaces or Docker |
+| 4 | [brain_connectivity_analysis](https://github.com/ARtorias742/brain_connectivity_analysis) | PUBLIC | Python | ai-ml | **100/100** | **A** | **DONE** | AI/ML research + data science | Hugging Face Spaces or Docker |
 | 5 | [liquidation-hunter](https://github.com/ARtorias742/liquidation-hunter) | PUBLIC | Python | backend | 74/100 | C | no-ci, no-license, no-contributing, no-security-policy, no-changelog, no-gitignore, no-tests, no-dockerignore | backend/distributed trading service | Docker + Fly.io/Render free-tier |
 | 6 | [rackd](https://github.com/ARtorias742/rackd) | PRIVATE | C | cli-library | 77/100 | C | no-ci, no-license, no-contributing, no-security-policy, no-changelog, no-gitignore, no-tests | systems / C project | GitHub Releases |
 | 7 | [AetherOps-](https://github.com/ARtorias742/AetherOps-) | PRIVATE | TypeScript | web, infra | 84/100 | B | no-contributing, no-security-policy, no-changelog | web app / 3D frontend | Vercel/Cloudflare Pages |
