@@ -228,4 +228,4 @@ git-repo-caretaker/
 
 ## 📄 License
 
-Apache-2.0 — see the root LICENSE.
+GPL-3.0-or-later — see the root LICENSE.

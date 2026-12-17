@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.2.0] — security hardening, BDD suite & OWASP checklist
+
+### Added
+- OWASP Top 10 (2021) compliance checklist (`git-repo-caretaker/OWASP.md`).
+- Security middleware in `app.py`: per-client sliding-window rate limiting
+  (`RATE_LIMIT_PER_MIN`, 429 + `Retry-After`), request body size cap
+  (`MAX_BODY_BYTES`, 413), and secure response headers on every response.
+- Executable BDD suite (`tests/bdd/features`, 29 scenarios / 138 steps)
+  covering scanner safety, auth gating, webhook verification, rate limits,
+  dependency/README/triage/assistant bots, and config validation.
+- Additional unit/security tests raising the suite to 74 passing tests.
+
+### Fixed
+- `dependency_bot`: PEP 621 `[project] dependencies = [...]` parsing,
+  package.json range-prefix preservation (e.g. `^`), and fallback summaries
+  that include the package name.
+- `readme_bot`: metadata extraction now includes repo fields, handles tree
+  fetch failures gracefully, resolves PR URLs from API response or number,
+  and falls back to fetching README content when absent from metadata.
+- Webhook handler no longer eagerly evaluates `_repo()` when the payload
+  already contains `repository.full_name` (avoids spurious 503 errors).
+- License reconciled to GPL-3.0-or-later across docs and packaging.
+
 ## [1.1.0] — production-grade upgrade
 
 ### Added

@@ -47,6 +47,9 @@ jobs:
       - name: Tests with coverage
         run: python -m pytest -q --cov=. --cov-report=term-missing
 
+      - name: BDD feature suite
+        run: python -m behave tests/bdd/features --summary
+
   docker:
     name: docker build
     runs-on: ubuntu-latest

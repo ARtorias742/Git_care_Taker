@@ -69,17 +69,35 @@ def _parse_requirements_txt(content: str) -> dict[str, str]:
 
 
 def _parse_pyproject_toml(content: str) -> dict[str, str]:
-    deps = {}
-    in_deps = False
+    """Parse both Poetry-style tables and PEP 621 ``dependencies = [...]``."""
+    deps: dict[str, str] = {}
+
+    # Poetry style: name = "^1.2.3" under [tool.poetry.dependencies].
+    in_poetry = False
     for line in content.splitlines():
-        if "[tool.poetry.dependencies]" in line or "[project]" in line:
-            in_deps = True
-        elif line.startswith("[") and in_deps:
-            in_deps = False
-        if in_deps:
-            m = re.match(r'^\s*([A-Za-z0-9_.\-]+)\s*=\s*["\']?[~^>=<]*([0-9][^"\']*)["\']?', line)
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            in_poetry = stripped == "[tool.poetry.dependencies]"
+            continue
+        if in_poetry:
+            m = re.match(
+                r'^\s*([A-Za-z0-9_.\-]+)\s*=\s*["\']?([~^>=<!]*[0-9][^"\']*)["\']?',
+                line,
+            )
             if m and m.group(1) not in ("python", "name", "version"):
                 deps[m.group(1).lower()] = m.group(2).strip()
+
+    # PEP 621 style: "fastapi>=0.111.0" entries inside dependencies = [ ... ].
+    dep_block = re.search(
+        r"(?ms)^\s*dependencies\s*=\s*\[(.*?)^\s*\]",
+        content,
+    )
+    if dep_block:
+        for item in re.findall(r"""["']([^"']+)["']""", dep_block.group(1)):
+            m = re.match(r"^([A-Za-z0-9_.\-]+)(?:\[[^\]]*\])?\s*([<>=!~^]*)\s*([0-9][^;\s]*)", item)
+            if m:
+                op = "" if m.group(2) == "==" else m.group(2)
+                deps[m.group(1).lower()] = f"{op}{m.group(3)}".strip()
     return deps
 
 
@@ -121,7 +139,10 @@ Be concise and factual. Do NOT invent specific CVE numbers or bug references."""
         return call_llm(prompt, max_tokens=200, temperature=0.3)
     except Exception as e:
         logger.warning(f"Could not generate summary for {name}: {e}")
-        return f"Upgrade from {old_ver} to {new_ver}. Check the changelog for details."
+        return (
+            f"Upgrade {name} from {old_ver} to {new_ver}. "
+            "Check the changelog for details."
+        )
 
 
 # ─── Check for updates ────────────────────────────────────────────────────────
@@ -187,9 +208,15 @@ def _bump_requirements_txt(content: str, dep: Dependency) -> str:
 
 
 def _bump_package_json(content: str, dep: Dependency) -> str:
+    """Bump a package.json dependency while preserving its range prefix."""
+
+    def _replace(match: re.Match) -> str:
+        prefix = match.group(2) or ""
+        return f"{match.group(1)}{prefix}{dep.latest_version}{match.group(3)}"
+
     return re.sub(
-        rf'("{re.escape(dep.name)}":\s*")[^"]*"',
-        rf'"{dep.name}": "{dep.latest_version}"',
+        rf'("{re.escape(dep.name)}":\s*")([~^]?)[^"]*(")',
+        _replace,
         content,
     )
 

@@ -15,9 +15,12 @@ import hashlib
 import hmac
 import json
 import os
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from loguru import logger
 
 import dependency_bot
@@ -44,7 +47,61 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Git-Repo-Caretaker", version="1.1.0", lifespan=lifespan)
+app = FastAPI(title="Git-Repo-Caretaker", version="1.2.0", lifespan=lifespan)
+
+# ─── Security helpers (OWASP: A04 rate limiting, A05 header hardening) ───────
+
+# OWASP secure-headers baseline. Applied to every response by the middleware
+# below. CSP is 'none' by default because this service serves JSON only.
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'; sandbox",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "Cache-Control": "no-store",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+}
+
+# In-memory sliding-window rate limiter (per client). No external state, so
+# limits apply per process — documented in OWASP.md / README deployment notes.
+_RATE_BUCKETS: dict = defaultdict(deque)
+
+
+def _rate_limit_per_minute() -> int:
+    return int(os.getenv("RATE_LIMIT_PER_MIN", "60") or 60)
+
+
+def _max_body_bytes() -> int:
+    return int(os.getenv("MAX_BODY_BYTES", "1000000") or 1_000_000)
+
+
+def _client_ip(request: Request) -> str:
+    """Trust the first X-Forwarded-For hop (set by the platform's proxy)."""
+    xff = request.headers.get("X-Forwarded-For", "")
+    if xff:
+        return xff.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _check_rate_limit(key: str, limit: int, window_s: float = 60.0) -> tuple[bool, float]:
+    """Sliding-window limiter. Returns (allowed, retry_after_seconds)."""
+    if limit <= 0:  # 0 or negative disables limiting (tests / local dev)
+        return True, 0.0
+    now = time.monotonic()
+    bucket = _RATE_BUCKETS[key]
+    while bucket and now - bucket[0] > window_s:
+        bucket.popleft()
+    if len(bucket) >= limit:
+        return False, max(window_s - (now - bucket[0]), 0.0)
+    bucket.append(now)
+    return True, 0.0
+
+
+def _reset_rate_limits() -> None:
+    """Test hook: clear all buckets."""
+    _RATE_BUCKETS.clear()
+
 
 # ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -97,12 +154,31 @@ def _require_admin(request: Request) -> None:
 
 
 @app.middleware("http")
-async def request_id_middleware(request: Request, call_next):
+async def security_middleware(request: Request, call_next):
+    """OWASP-driven request pipeline: size cap → rate limit → handle → headers."""
     import uuid
+
+    # A04 – reject oversized payloads before reading the body (413).
+    cl = request.headers.get("Content-Length", "")
+    if cl.isdigit() and int(cl) > _max_body_bytes():
+        return JSONResponse(status_code=413, content={"detail": "Payload too large."})
+
+    # A04 – per-client rate limiting on every request (429 + Retry-After).
+    allowed, retry_after = _check_rate_limit(_client_ip(request), _rate_limit_per_minute())
+    if not allowed:
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Rate limit exceeded."},
+            headers={"Retry-After": str(int(retry_after) + 1)},
+        )
 
     rid = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
     response = await call_next(request)
+
+    # A05 – security headers + observability correlation id on every response.
     response.headers["X-Request-ID"] = rid
+    for header, value in SECURITY_HEADERS.items():
+        response.headers.setdefault(header, value)
     logger.debug(f"[{rid}] {request.method} {request.url.path} -> {response.status_code}")
     return response
 
@@ -112,7 +188,7 @@ async def request_id_middleware(request: Request, call_next):
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "repo": CFG.get("repo", "not-set"), "version": "1.1.0"}
+    return {"status": "ok", "repo": CFG.get("repo", "not-set"), "version": "1.2.0"}
 
 
 @app.get("/ready")
@@ -144,7 +220,7 @@ async def github_webhook(request: Request, background_tasks: BackgroundTasks):
         raise HTTPException(status_code=400, detail="Bad JSON payload.") from None
 
     logger.info(f"Webhook received: {event}")
-    repo = payload.get("repository", {}).get("full_name", _repo())
+    repo = (payload.get("repository") or {}).get("full_name") or _repo()
 
     # ── Issue opened ─────────────────────────────────────────────────────
     if event == "issues" and payload.get("action") == "opened":

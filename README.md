@@ -55,7 +55,7 @@ python run.py scan owner/repo   # no keys needed to be *ready* to scan: GH_TOKEN
 
 Or with Docker: `cp .env.example .env && docker compose up -d` (see inner README).
 
-## Production gates (breaking changes in 1.1.0 — read before deploying)
+## Production gates (breaking changes in 1.1.0+ — read before deploying)
 
 - `ADMIN_TOKEN` is **required**: `/run/*`, `/chat` and `/run/scan` return 503
   without it; callers send `X-Caretaker-Token: TOKEN`. Local-dev opt-out:
@@ -71,6 +71,7 @@ cd git-repo-caretaker
 pip install -r requirements-dev.txt
 ruff check .
 python -m pytest -q --cov=. --cov-report=term
+python -m behave tests/bdd/features
 python benchmarks/bench.py --repeat 200
 ```
 
@@ -112,8 +113,9 @@ flowchart LR
 ## Docs
 
 - [AUDIT.md](AUDIT.md) — full audit: detection evidence, P0/P1/P2 findings, fixes, assumptions
+- [git-repo-caretaker/OWASP.md](git-repo-caretaker/OWASP.md) — OWASP Top 10 compliance checklist
 - [BENCHMARKS.md](BENCHMARKS.md) — before/after benchmark tables and method
 - [git-repo-caretaker/README.md](git-repo-caretaker/README.md) — app usage, API endpoints, Docker, models
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
 
-License: Apache-2.0 (see [LICENSE](LICENSE)).
+License: GPL-3.0-or-later (see [LICENSE](LICENSE)).

@@ -15,3 +15,8 @@ build/
 data/
 *.zip
 .DS_Store
+
+# local generated SSH keys / passphrases (never commit)
+/repo
+/repo.pub
+/passphrase

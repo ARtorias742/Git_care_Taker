@@ -1,6 +1,6 @@
 """
 llm_client.py – OpenRouter LLM client with function-calling support.
-Uses openai/gpt-oss-120b:free or fallback free models.
+Uses free-tier OpenRouter models only (:free suffix) with automatic fallback.
 """
 
 import json
@@ -16,9 +16,10 @@ def _api_key():
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
-# Model priority list (free models on OpenRouter)
+# Model priority list — free-tier OpenRouter models ONLY (id ends with :free,
+# zero-cost under OpenRouter's free tier; verify availability at
+# https://openrouter.ai/models?q=free before changing).
 FREE_MODELS = [
-    "openai/gpt-4o-mini-search-preview",   # primary choice (free tier)
     "meta-llama/llama-3.3-70b-instruct:free",
     "google/gemma-3-27b-it:free",
     "mistralai/mistral-7b-instruct:free",
@@ -26,7 +27,8 @@ FREE_MODELS = [
 ]
 
 def _default_model():
-    return os.getenv("OPENROUTER_MODEL") or "openai/gpt-oss-120b:free"
+    # Same free default as config.DEFAULT_MODEL (single source of truth there).
+    return os.getenv("OPENROUTER_MODEL") or "meta-llama/llama-3.3-70b-instruct:free"
 
 
 DEFAULT_MODEL = _default_model()  # compat snapshot; call_llm re-reads env lazily

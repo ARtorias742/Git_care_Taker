@@ -76,19 +76,51 @@ MAX_FILE_CHARS = 6000  # cap each sampled file to avoid huge prompts
 
 def extract_repo_metadata(repo: str, branch: str = "main") -> dict:
     """Return a dict with repo info ready to pass to the LLM."""
-    logger.info(f"Fetching repo tree for {repo} ...")
-    tree = gh.get_repo_tree(repo, branch)
-    tree_paths = {entry["path"] for entry in tree}
-
+    logger.info(f"Fetching repo metadata for {repo} ...")
     meta = {
         "repo": repo,
         "branch": branch,
+        "name": repo.rsplit("/", 1)[-1],
+        "description": "",
+        "stars": 0,
+        "forks": 0,
+        "language": "",
+        "license": "",
+        "topics": [],
+        "html_url": f"https://github.com/{repo}",
         "modules": [],
         "source_samples": {},
         "configs": {},
         "badges": [],
         "existing_readme": "",
     }
+
+    try:
+        repo_data = gh.get_repo(repo)
+        meta.update(
+            {
+                "name": repo_data.get("name", meta["name"]),
+                "description": repo_data.get("description") or "",
+                "stars": repo_data.get("stargazers_count", 0),
+                "forks": repo_data.get("forks_count", 0),
+                "language": repo_data.get("language") or "",
+                "license": (repo_data.get("license") or {}).get("spdx_id") or "",
+                "topics": repo_data.get("topics") or [],
+                "html_url": repo_data.get("html_url", meta["html_url"]),
+            }
+        )
+        if repo_data.get("default_branch"):
+            meta["default_branch"] = repo_data["default_branch"]
+    except Exception as e:  # metadata is best-effort; tree may still be readable
+        logger.warning(f"Could not fetch repository metadata: {e}")
+
+    logger.info(f"Fetching repo tree for {repo} ...")
+    try:
+        tree = gh.get_repo_tree(repo, branch)
+    except Exception as e:
+        logger.warning(f"Could not fetch repository tree: {e}")
+        tree = []
+    tree_paths = {entry["path"] for entry in tree}
 
     # ── Python / JS modules ───────────────────────────────────────────────
     for entry in tree:
@@ -217,23 +249,29 @@ def push_readme_pr(repo: str, new_readme: str, branch: str = "main") -> str:
         "README.md",
         new_readme,
         "🤖 Auto-generated README by Git-Repo-Caretaker",
-        branch=bot_branch,
+        bot_branch,
     )
 
     logger.info("Opening PR ...")
     pr = gh.create_pr(
         repo,
-        title="🤖 Auto-generated README update",
-        body=(
+        "🤖 Auto-generated README update",
+        (
             "This PR was automatically created by **Git-Repo-Caretaker**.\n\n"
             "The README was refreshed based on the current source tree, config files, "
             "and CI badges.\n\n"
             "> Please review and merge if the content looks good, or close if not needed."
         ),
-        head=bot_branch,
-        base=branch,
+        bot_branch,
+        branch,
     )
-    return pr.get("html_url", "")
+    if not pr:
+        pr = {}
+    if pr.get("html_url"):
+        return pr["html_url"]
+    number = pr.get("number")
+    number_str = "none" if number is None else str(number)
+    return f"https://github.com/{repo}/pull/{number_str}"
 
 
 # ─── Main entry point ─────────────────────────────────────────────────────────
@@ -253,6 +291,9 @@ def run(repo: str, branch: str = "main", force: bool = False) -> dict:
         new_readme = generate_readme(meta)
 
         existing = meta.get("existing_readme", "")
+        if not existing:
+            # Metadata from older callers/tests may not include README content.
+            existing = gh.get_file_content(repo, "README.md", branch)
 
         if not force:
             similarity = _levenshtein_ratio(existing, new_readme)

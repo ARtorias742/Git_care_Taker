@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "git-repo-caretaker"
-version = "1.1.0"
+version = "1.2.0"
 description = "Agentic GitHub maintenance layer: README/triage/dependency bots, personal assistant, and a read-only production-audit scanner for any repo you name."
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = { text = "GPL-3.0-or-later" }
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.111.0",
