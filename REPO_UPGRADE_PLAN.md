@@ -1,6 +1,6 @@
 # Repository Production Upgrade Plan — ARtorias742
 
-> Generated from a read-only scan of all **83 non-fork, non-archived repositories** on the current GitHub account `ARtorias742` (public and private, excluding the profile repo itself). `SKILL.md` was read as the governing production-grade standard and is **not committed** (it is already git-ignored).
+> Generated from a read-only scan of the **72 non-Rust, non-fork, non-archived repositories** on the current GitHub account `ARtorias742` (public and private, excluding the profile repo itself). **Rust-based repositories are explicitly out of scope and must not be updated under this plan.** `SKILL.md` was read as the governing production-grade standard and is **not committed** (it is already git-ignored).
 
 ## Assumptions (per SKILL.md default path — user already approved key choices)
 
@@ -12,21 +12,21 @@
 - **AI/LLM:** free-tier OpenRouter models only (`:free` suffix), automatic fallback, no paid model calls.
 - **Deployments:** only deploy configs that suit the repo and run on free tiers; no new paid cloud resources.
 - **Empty repos:** scaffold a real minimal project matching the repository name, with tests, BDD acceptance, license, docs, CI, and benchmark.
-- **Rust repos:** this wave prioritises **72 non-Rust repos** first; the **11 Rust repos** stay in the backlog table so they are not lost (most already score 90–100).
+- **Rust-based repos:** **excluded from all updates** in this plan — do not modify, scaffold, test, or benchmark them.
 
 ## Phase 0 summary — baseline scan
 
-| Metric | Non-Rust wave | All scanned repos |
-|---|---:|---:|
-| Repositories scanned | **72** | **83** |
-| Total findings | **477** | **494** |
-| P0 | **1** | **1** |
-| P1 | **229** | **236** |
-| P2 | **247** | **257** |
-| Grade A (≥85) | **10** | **19** |
-| Grade B (70–84) | **13** | **14** |
-| Grade C (50–69) | **48** | **49** |
-| Grade D (<50) | **1** | **1** |
+| Metric | Non-Rust upgrade wave |
+|---|---:|
+| Repositories in scope | **72** |
+| Total findings | **477** |
+| P0 | **1** |
+| P1 | **229** |
+| P2 | **247** |
+| Grade A (≥85) | **10** |
+| Grade B (70–84) | **13** |
+| Grade C (50–69) | **48** |
+| Grade D (<50) | **1** |
 
 ### Top recurring findings (non-Rust wave)
 
@@ -69,9 +69,6 @@ Add Go/C-specific lint/static analysis, unit + BDD/acceptance tests, race detect
 
 ### Wave 6 — web / 3D frontends
 Add type-check, lint, unit + Playwright smoke tests, accessibility check, security headers/CSP, bundle/performance benchmark, Vercel/Cloudflare Pages deploy config.
-
-### Wave 7 — Rust repos (backlog after non-Rust wave)
-Most already score 90–100; apply the same baseline only where findings exist.
 
 ### Per-repo exit gate (all waves)
 - [ ] `AUDIT.md` committed (detected type, baseline, P0/P1/P2 findings, assumptions, needs-human).
@@ -173,22 +170,6 @@ Most already score 90–100; apply the same baseline only where findings exist.
 | 70 | [posting](https://github.com/ARtorias742/posting) | PRIVATE | TypeScript | web, mobile, infra | 94/100 | A | no-contributing, no-changelog | web app | Vercel/Netlify (static) or Cloudflare Pages; Docker for API routes |
 | 71 | [Aerospace_engine](https://github.com/ARtorias742/Aerospace_engine) | PRIVATE | Python | cli-library | 97/100 | A | no-health-endpoint | library / CLI | Docker + Fly.io/Render free-tier; CLI on PyPI optional |
 | 72 | [jetjson](https://github.com/ARtorias742/jetjson) | PRIVATE | C | cli-library | 97/100 | A | no-health-endpoint | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-
-## Rust repositories — backlog wave (11)
-
-| Order | Repo | Vis | Lang | Detected | Baseline | Grade | Findings to close | Domain / action | Deploy target |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | [LLS-in-rust](https://github.com/ARtorias742/LLS-in-rust) | PUBLIC | — | — | 60/100 | C | no-ci, thin-readme, no-license, no-contributing, no-security-policy, no-changelog, no-gitignore, no-tests | empty or minimal repo — scaffold from name | Deploy only after scaffold is real; default Docker + free-tier host |
-| 2 | [RUST_UI_COMPONENT](https://github.com/ARtorias742/RUST_UI_COMPONENT) | PUBLIC | Rust | cli-library | 81/100 | B | no-readme, no-contributing, no-security-policy, no-changelog, no-lockfile | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-| 3 | [Browsera](https://github.com/ARtorias742/Browsera) | PRIVATE | Rust | cli-library | 87/100 | A | no-contributing, no-security-policy, no-dockerignore | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-| 4 | [Glyphwright](https://github.com/ARtorias742/Glyphwright) | PRIVATE | Rust | cli-library | 93/100 | A | no-env-example | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-| 5 | [RUST_Frontend_Framework](https://github.com/ARtorias742/RUST_Frontend_Framework) | PUBLIC | Rust | cli-library | 100/100 | A | none | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-| 6 | [Framewright](https://github.com/ARtorias742/Framewright) | PRIVATE | Rust | cli-library | 100/100 | A | none | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-| 7 | [Rigwright](https://github.com/ARtorias742/Rigwright) | PRIVATE | Rust | cli-library | 100/100 | A | none | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-| 8 | [RUST_Frontend_Framework_2](https://github.com/ARtorias742/RUST_Frontend_Framework_2) | PRIVATE | Rust | cli-library | 100/100 | A | none | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-| 9 | [Stagewright](https://github.com/ARtorias742/Stagewright) | PRIVATE | Rust | cli-library | 100/100 | A | none | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-| 10 | [Texwright](https://github.com/ARtorias742/Texwright) | PRIVATE | Rust | cli-library | 100/100 | A | none | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
-| 11 | [Wavewright](https://github.com/ARtorias742/Wavewright) | PRIVATE | Rust | cli-library | 100/100 | A | none | library / CLI | GitHub Releases / package registry; no hosted deploy needed |
 
 ## Per-repo task file convention
 
