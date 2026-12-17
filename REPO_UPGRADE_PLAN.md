@@ -207,6 +207,34 @@ Most already score 90–100; apply the same baseline only where findings exist.
 | **Did add .dockerignore** improve Docker builds | No .dockerignore | Build context excludes data/models/secrets | **did add .dockerignore improve build speed and security** |
 | **Did add ruff/mypy/bandit/codespell** improve code quality | Basic linting | Full quality gate | **did add quality gates improve defect detection** |
 
+### liquidation-hunter (Python, score 74/C → 97/A) ✅ COMPLETED
+
+| Metric | Before | After | Delta |
+|---|---|---|---|
+| **Scanner Score** | 74/100 (C) | 97/100 (A) | **+23** |
+| **Grade** | C | A | +2 |
+| **P0 Findings** | 0 | 0 | — |
+| **P1 Findings** | 2 | 0 | -2 |
+| **P2 Findings** | 4 | 1* | -3 |
+| **License** | GPL-3.0 | GPL-3.0 | ✅ |
+| **CI/CD** | Missing | GitHub Actions at repo root (ruff, mypy, bandit, pip-audit, pytest, codespell) | ✅ |
+| **Tests** | Some | Existing tests + new docs | ✅ |
+| **Security** | Basic | OWASP.md, SECURITY.md, bandit/pip-audit in CI | ✅ |
+| **Health/Ready** | Health only | Health + Readiness endpoints | ✅ |
+| **Docker** | Dockerfile only | Multi-stage + .dockerignore | ✅ |
+
+> *P2 "no health endpoint" is a scanner limitation: it looks for `app.py` but endpoints are in `src/dashboard/server.py`.
+
+#### Benchmark & Improvement Log (liquidation-hunter)
+
+| Change | Before | After | Improvement |
+|---|---|---|---|
+| **Did add CI at repo root** improve CI execution | No CI workflow | Root workflow runs on every PR | **did add CI improve CI from 0% to 100% execution** |
+| **Did add .dockerignore** improve Docker builds | No .dockerignore | Build context excludes data/secrets | **did add .dockerignore improve build speed and security** |
+| **Did add readiness endpoint** improve orchestration | Health only | Health + Readiness endpoints | **did add readiness improve deployability for K8s/Docker** |
+| **Did add CONTRIBUTING/SECURITY/CHANGELOG/OWASP** improve docs | Missing | All baseline docs present | **did add docs improve scanner grade from C to A** |
+| **Did add ruff/mypy/bandit/codespell** improve code quality | Basic linting | Full quality gate | **did add quality gates improve defect detection** |
+
 ## Non-Rust repositories — ordered execution queue (72)
 
 | Order | Repo | Vis | Lang | Detected | Baseline | Grade | Findings to close | Domain / action | Deploy target |
@@ -215,7 +243,7 @@ Most already score 90–100; apply the same baseline only where findings exist.
 | 2 | [Distributed-trading-platform-](https://github.com/ARtorias742/Distributed-trading-platform-) | PUBLIC | Go | backend | **100/100** | **A** | **DONE** | backend/distributed trading service | Docker + Fly.io/Render free-tier |
 | 3 | [BCI_Motor_Control](https://github.com/ARtorias742/BCI_Motor_Control) | PUBLIC | Python | ai-ml, cli-library | **97/100** | **A** | **DONE** | AI/ML research + data science | Hugging Face Spaces or Docker |
 | 4 | [brain_connectivity_analysis](https://github.com/ARtorias742/brain_connectivity_analysis) | PUBLIC | Python | ai-ml | **100/100** | **A** | **DONE** | AI/ML research + data science | Hugging Face Spaces or Docker |
-| 5 | [liquidation-hunter](https://github.com/ARtorias742/liquidation-hunter) | PUBLIC | Python | backend | 74/100 | C | no-ci, no-license, no-contributing, no-security-policy, no-changelog, no-gitignore, no-tests, no-dockerignore | backend/distributed trading service | Docker + Fly.io/Render free-tier |
+| 5 | [liquidation-hunter](https://github.com/ARtorias742/liquidation-hunter) | PUBLIC | Python | backend | **97/100** | **A** | **DONE** | backend/distributed trading service | Docker + Fly.io/Render free-tier |
 | 6 | [rackd](https://github.com/ARtorias742/rackd) | PRIVATE | C | cli-library | 77/100 | C | no-ci, no-license, no-contributing, no-security-policy, no-changelog, no-gitignore, no-tests | systems / C project | GitHub Releases |
 | 7 | [AetherOps-](https://github.com/ARtorias742/AetherOps-) | PRIVATE | TypeScript | web, infra | 84/100 | B | no-contributing, no-security-policy, no-changelog | web app / 3D frontend | Vercel/Cloudflare Pages |
 | 8 | [NeuroForge-3D](https://github.com/ARtorias742/NeuroForge-3D) | PRIVATE | TypeScript | web, 3D | 77/100 | C | no-ci, no-license, no-contributing, no-security-policy, no-changelog, no-gitignore, no-tests | web app / 3D frontend | Vercel/Cloudflare Pages |
