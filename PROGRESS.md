@@ -14,8 +14,8 @@
 
 | Status | Count |
 |--------|------:|
-| ✅ Completed / pushed to GitHub | **40** |
-| 🔄 Remaining / Batch 3+ candidates | **33** |
+| ✅ Completed / pushed to GitHub | **46** |
+| 🔄 Remaining / Batch 3+ candidates | **27** |
 | ⏸️ Rust repos (backlog) | **12** |
 
 ## Completed Repositories
@@ -61,6 +61,13 @@
 | 37 | Blog_making | TypeScript | 91 A | **100 A** | Added CONTRIBUTING/SECURITY/CHANGELOG |
 | 38 | posting | TypeScript | 94 A | **100 A** | Added CONTRIBUTING/CHANGELOG |
 | 39 | financial_engines | Python | 88 A | **100 A** | Added CONTRIBUTING/SECURITY/CHANGELOG + pinned requirements.txt |
+| 40 | gin_clone | Go | 57 C | **87 A** | Production baseline (CI, docs, Docker) |
+| 41 | BharatGeo-3D | TypeScript | 77 B | **93 A** | Production baseline (CI, docs, Docker) |
+| 42 | CA | TypeScript | 87 A | **93 A** | Production baseline (CI, docs, Docker) |
+| 43 | Gate_notes | TypeScript | 87 A | **100 A** | Production baseline (CI, docs, Docker) |
+| 44 | costitution3d | TypeScript | 77 B | **93 A** | Production baseline (CI, docs, Docker) |
+| 45 | Discord_server | Go | 60 C | **90 A** | Production baseline (CI, docs, Docker) |
+| 46 | soulcore | Python/C | 85 A | **94 A** | Production baseline (CI, docs, Docker) |
 | — | **Git_care_Taker** | Python | 86 A | **100 A** | Orchestrator; fixed root `.env.example` + `.dockerignore` |
 
 ## Remaining Non-Rust Repositories (Batch 3+)
