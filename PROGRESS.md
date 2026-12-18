@@ -14,8 +14,8 @@
 
 | Status | Count |
 |--------|------:|
-| ✅ Completed / pushed to GitHub | **36** |
-| 🔄 Remaining / Batch 3+ candidates | **37** |
+| ✅ Completed / pushed to GitHub | **39** |
+| 🔄 Remaining / Batch 3+ candidates | **34** |
 | ⏸️ Rust repos (backlog) | **12** |
 
 ## Completed Repositories
@@ -58,6 +58,9 @@
 | 34 | network_cli | Go | — | 100 A | Additional batch |
 | 35 | Wordle-clone | TypeScript | — | 100 A | Additional batch |
 | 36 | Docker_in_ml | Python | — | 100 A | Additional batch |
+| 37 | Blog_making | TypeScript | 91 A | **100 A** | Added CONTRIBUTING/SECURITY/CHANGELOG |
+| 38 | posting | TypeScript | 94 A | **100 A** | Added CONTRIBUTING/CHANGELOG |
+| 39 | financial_engines | Python | 88 A | **100 A** | Added CONTRIBUTING/SECURITY/CHANGELOG + pinned requirements.txt |
 | — | **Git_care_Taker** | Python | 86 A | **100 A** | Orchestrator; fixed root `.env.example` + `.dockerignore` |
 
 ## Remaining Non-Rust Repositories (Batch 3+)
@@ -79,7 +82,7 @@ These repositories have not yet received the production-grade baseline. They are
 | 1 | channel-example | PRIVATE | 2026-03-04 | 53 C | |
 | 2 | bot_project | PRIVATE | 2026-02-28 | 56 C | |
 | 3 | Aerospace_engine | PRIVATE | 2026-11-23 | 97 A | |
-| 4 | financial_engines | PRIVATE | 2026-11-22 | 88 A | |
+| 4 | ~~financial_engines~~ | PRIVATE | 2026-11-22 | ~~88 A~~ | **Done → 100 A** |
 
 ### TypeScript / Web
 
@@ -89,8 +92,8 @@ These repositories have not yet received the production-grade baseline. They are
 | 2 | discord-clone | PRIVATE | 2026-03-04 | 60 C | |
 | 3 | leetcode-clone | PRIVATE | 2026-03-04 | 60 C | |
 | 4 | RAG_BASEF_ | PRIVATE | 2026-02-22 | 56 C | |
-| 5 | Blog_making | PRIVATE | 2026-11-24 | 91 A | |
-| 6 | posting | PRIVATE | 2026-11-24 | 94 A | |
+| 5 | ~~Blog_making~~ | PRIVATE | 2026-11-24 | ~~91 A~~ | **Done → 100 A** |
+| 6 | ~~posting~~ | PRIVATE | 2026-11-24 | ~~94 A~~ | **Done → 100 A** |
 | 7 | AWS | PRIVATE | 2026-11-23 | 81 B | |
 | 8 | openrouter | PRIVATE | 2026-12-10 | 81 B | |
 | 9 | Gate_notes | PRIVATE | 2026-12-06 | 87 A | |
