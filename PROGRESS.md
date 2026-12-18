@@ -14,8 +14,8 @@
 
 | Status | Count |
 |--------|------:|
-| ✅ Completed / pushed to GitHub | **39** |
-| 🔄 Remaining / Batch 3+ candidates | **34** |
+| ✅ Completed / pushed to GitHub | **40** |
+| 🔄 Remaining / Batch 3+ candidates | **33** |
 | ⏸️ Rust repos (backlog) | **12** |
 
 ## Completed Repositories
@@ -94,7 +94,7 @@ These repositories have not yet received the production-grade baseline. They are
 | 4 | RAG_BASEF_ | PRIVATE | 2026-02-22 | 56 C | |
 | 5 | ~~Blog_making~~ | PRIVATE | 2026-11-24 | ~~91 A~~ | **Done → 100 A** |
 | 6 | ~~posting~~ | PRIVATE | 2026-11-24 | ~~94 A~~ | **Done → 100 A** |
-| 7 | AWS | PRIVATE | 2026-11-23 | 81 B | |
+| 7 | ~~AWS~~ | PRIVATE | 2026-11-23 | ~~81 B~~ | **Done → 100 A** (added GPL-3.0 license, docs; fixed `.gitignore` blocking `*.md`)|
 | 8 | openrouter | PRIVATE | 2026-12-10 | 81 B | |
 | 9 | Gate_notes | PRIVATE | 2026-12-06 | 87 A | |
 | 10 | CA | PRIVATE | 2026-12-06 | 87 A | |
