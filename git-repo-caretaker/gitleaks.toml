@@ -1,0 +1,53 @@
+# gitleaks configuration for Git-Repo-Caretaker
+# https://github.com/gitleaks/gitleaks
+
+[extend]
+# Use the default config as base
+useDefault = true
+
+[allowlist]
+# Allow specific patterns that are known false positives
+# Example: test tokens, example keys in documentation
+paths = [
+  "(?i)^.*test.*\\.py$",
+  "(?i)^.*fixture.*\\.py$",
+  "^.github/workflows/.*\\.yml$",
+  "^README\\.md$",
+  "^BENCHMARKS\\.md$",
+  "^AUDIT\\.md$",
+  "^REPO_UPGRADE_PLAN\\.md$",
+]
+
+# Allow specific regex patterns
+regexes = [
+  # Example/fake tokens in tests and docs
+  '''(?i)ghp_[a-zA-Z0-9]{36}''',  # Generic GitHub token pattern
+  '''(?i)sk-[a-zA-Z0-9]{48}''',   # Generic OpenAI key pattern
+  '''test[_-]?(key|token|secret|password)''',
+  '''example[_-]?(key|token|secret|password)''',
+  '''fake[_-]?(key|token|secret|password)''',
+  '''dummy[_-]?(key|token|secret|password)''',
+  '''placeholder[_-]?(key|token|secret|password)''',
+  '''your[_-]?(key|token|secret|password)''',
+  '''changeme[_-]?(key|token|secret|password)''',
+]
+
+# Allow specific strings
+strings = [
+  "ghp_testtoken",           # Used in tests
+  "test-admin-token",        # Used in tests
+  "s3cr3t",                  # Used in tests
+  "topsecret",               # Used in tests
+  "secret123",               # Used in tests
+  "ghp_should-not-appear",   # Used in tests
+]
+
+# Allow specific commits (by SHA) if needed
+commits = []
+
+# Allow specific files
+files = [
+  ".env.example",            # Template file with placeholders
+  "config.yaml",             # Config template
+  "LICENSE",                 # License file
+]

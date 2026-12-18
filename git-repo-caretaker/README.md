@@ -216,6 +216,52 @@ git-repo-caretaker/
 
 ---
 
+## 🧪 Tests & Benchmarks
+
+```bash
+# Unit tests
+pytest tests/ -v --cov=. --cov-report=term-missing
+
+# BDD acceptance tests
+behave tests/bdd/features
+
+# Micro-benchmarks (200 reps, no network)
+python benchmarks/bench.py --repeat 200
+```
+
+### Benchmark & Improvement Log
+
+| Change | Before | After | Improvement |
+|---|---|---|---|
+| **Did add validated config.py** improve startup reliability | import-time env snapshots (broken tests, wrong keys) | lazy reads + validation (fail-fast on bad config) | **did add config.py improve config reliability by eliminating import-time bugs and enabling test isolation** |
+| **Did add fail-closed auth** improve security posture | admin endpoints open without ADMIN_TOKEN (503 only with opt-in) | 503 fail-closed unless explicit opt-in | **did add fail-closed auth improve access control by making ADMIN_TOKEN mandatory for production** |
+| **Did add rate limiting** improve DoS resilience | no rate limits on any endpoint | sliding window 60/min with 429+Retry-After | **did add rate limiting improve DoS resilience by bounding request rates per client IP** |
+| **Did add security headers middleware** improve OWASP compliance | no security headers on responses | CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy on every response | **did add security headers improve A05 compliance by hardening every HTTP response** |
+| **Did add body size limit** improve request safety | unbounded payloads | 1MB default cap with 413 before body read | **did add body size limit improve A04 compliance by rejecting oversized payloads early** |
+| **Did add request-ID correlation** improve observability | no request tracing | X-Request-ID on every request/response + structured JSON logs | **did add request-ID correlation improve debugging by enabling end-to-end traceability** |
+| **Did add pagination to GitHub client** improve data completeness | 100-item ceiling on issues/PRs | full pagination loops until exhausted | **did add pagination improve data accuracy by eliminating silent truncation** |
+| **Did add bounded retries with Retry-After** improve external API resilience | no retries on 429/5xx | 3 retries respecting Retry-After (capped 5s) + model fallback | **did add retries improve reliability by surviving transient GitHub/OpenRouter failures** |
+| **Did add repo_scanner (read-only audit)** improve production readiness visibility | no automated audit capability | classify + audit + score any owner/repo | **did add repo_scanner improve production readiness by 0→100 score with P0/P1/P2 findings** |
+| **Did add additive-only audit PR** improve safe remediation | N/A (new feature) | PR adds only missing scaffolding, never overwrites | **did add additive-only PR improve safe remediation by guaranteeing zero destructive changes** |
+| **Did add TDD + BDD test suite** improve regression safety | 14/18 tests passing (77.8%) | 74 unit + 29 BDD = 103 total, 100% passing | **did add TDD+BDD improve regression safety by +22.2pp pass rate and executable specifications** |
+| **Did fix dead CI (nested workflows)** improve quality gates | workflows in git-repo-caretaker/.github/ (ignored by GitHub) | root .github/workflows with working-directory | **did fix CI location improve quality gates from 0% to 100% execution on every PR** |
+| **Did add root CI with lint+test+coverage+Docker** improve quality gates | no root CI | py3.11-3.13 matrix, ruff, pytest, behave, coverage, docker build | **did add root CI improve defect detection by running full gate on every PR** |
+
+### Runtime Micro-Benchmarks (mean ms/op, 200 reps, TestClient, no network)
+
+| Workload | Before | After | Δ | Note |
+|---|---|---|---|---|
+| `GET /health` | 3.82 | 2.75 | -28% | middleware overhead minimal |
+| `GET /unknown` (404) | 3.35 | 2.48 | -26% | same |
+| `import app` | 0.44s | 0.34s | -23% | scanner/config now imported |
+| README similarity (2k words) | 0.32 | 0.21 | -34% | algorithm unchanged (noise) |
+| Parse 200 requirements | 0.32 | 0.23 | -28% | parser unchanged (noise) |
+| `_normalize_version` | 0.0012 | 0.0012 | 0% | absolute cost negligible |
+| Webhook verify (reject path) | 0.071 (accepted!) | 0.057 (rejected) | n/a | **before == bug (fail-open)** |
+| **Scan 503-file synthetic repo (new)** | — | **5.34** | new | classify+audit+score, 187 scans/s |
+
+---
+
 ## 🔒 Security Notes
 
 - **Never** commit `.env` to git — it's in `.gitignore`.

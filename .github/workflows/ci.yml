@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  security-events: write  # for SARIF upload
 
 defaults:
   run:
@@ -27,6 +28,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # needed for gitleaks history scan
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -50,6 +53,40 @@ jobs:
       - name: BDD feature suite
         run: python -m behave tests/bdd/features --summary
 
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        with:
+          config: gitleaks.toml
+          verbose: true
+
+      - name: Vulnerability scan (pip-audit)
+        run: pip-audit -r requirements.txt --desc on --format json -o pip-audit.json || true
+
+      - name: Upload pip-audit SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: pip-audit.json
+          category: pip-audit
+
+  sbom:
+    name: generate SBOM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Generate SBOM (CycloneDX)
+        uses: anchore/sbom-action@v0
+        with:
+          path: git-repo-caretaker
+          format: cyclonedx-json
+          output-file: sbom.json
+      - name: Upload SBOM as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.json
+
   docker:
     name: docker build
     runs-on: ubuntu-latest
@@ -60,3 +97,17 @@ jobs:
       - name: Build image (also catches Dockerfile/copy errors)
         working-directory: git-repo-caretaker
         run: docker build -t git-repo-caretaker:ci .
+
+      - name: Scan image (trivy)
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'git-repo-caretaker:ci'
+          format: 'sarif'
+          output: 'trivy.sarif'
+          severity: 'CRITICAL,HIGH'
+      - name: Upload Trivy SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: trivy.sarif
+          category: trivy

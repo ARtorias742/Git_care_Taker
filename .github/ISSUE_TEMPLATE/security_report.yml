@@ -1,0 +1,98 @@
+name: 🔒 Security Vulnerability Report
+description: Report a security vulnerability privately
+title: "[SECURITY] "
+labels: ["security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **⚠️ IMPORTANT: Do not report security vulnerabilities in public issues!**
+
+        Please report security vulnerabilities **privately** by emailing the maintainers directly.
+        This template is only for documenting the process.
+
+        For Git-Repo-Caretaker, email: **security@artorias.dev** (or open a private security advisory on GitHub)
+
+        ---
+  - type: textarea
+    id: description
+    attributes:
+      label: Vulnerability Description
+      description: |
+        Describe the vulnerability. Include:
+        - Type (e.g., injection, auth bypass, info disclosure, RCE)
+        - Affected component(s)
+        - Impact assessment
+      placeholder: |
+        Type: Authentication Bypass
+        Component: app.py /admin endpoints
+        Impact: Unauthorized access to admin functions...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce / Proof of Concept
+      description: Provide steps to reproduce or a proof-of-concept (redact any sensitive data).
+      placeholder: |
+        1. Send request to /run/deps without X-Caretaker-Token
+        2. Observe 503 response (expected)
+        3. But with CARETAKER_ALLOW_UNAUTHENTICATED=1...
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact Assessment
+      description: What's the worst-case impact? Who is affected?
+      placeholder: |
+        - Attacker can trigger dependency PRs without auth
+        - LLM quota exhaustion possible
+        - Affects all deployments with CARETAKER_ALLOW_UNAUTHENTICATED=1
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity (CVSS)
+      description: Your assessment of the severity.
+      options:
+        - Critical (9.0-10.0) - Remote code execution, full system compromise
+        - High (7.0-8.9) - Authentication bypass, significant data exposure
+        - Medium (4.0-6.9) - Limited access, info disclosure, DoS
+        - Low (0.1-3.9) - Minor info leak, requires specific conditions
+        - None (0.0) - No practical impact
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Suggested Mitigation / Fix
+      description: Any ideas on how to fix or mitigate?
+      placeholder: |
+        - Enforce ADMIN_TOKEN check before any processing
+        - Remove CARETAKER_ALLOW_UNAUTHENTICATED opt-in
+        - Add rate limiting on admin endpoints
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Affected Version(s)
+      description: Which version(s) are affected?
+      placeholder: e.g., v1.2.0, main branch, all versions
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Responsible Disclosure
+      description: |
+        By submitting this report, you agree to:
+      options:
+        - label: I have reported this privately first (not in a public issue)
+          required: true
+        - label: I will allow reasonable time for a fix before public disclosure
+          required: true
+        - label: I understand this will be handled per SECURITY.md policy
+          required: true

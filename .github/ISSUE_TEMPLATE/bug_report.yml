@@ -1,0 +1,104 @@
+name: 🐛 Bug Report
+description: Report a bug to help us improve
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the sections below.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what the bug is.
+      placeholder: When I do X, Y happens instead of Z...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior (be as specific as possible).
+      placeholder: |
+        1. Go to '...'
+        2. Run command '...'
+        3. See error '...'
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen.
+      placeholder: I expected Y to happen...
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened (include error messages, logs, screenshots).
+      placeholder: Instead, Z happened...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version/Commit
+      description: Which version or commit are you using? (Run `git log -1 --oneline`)
+      placeholder: e.g., v1.2.0 or commit abc123
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      description: Which part of the project is affected?
+      options:
+        - app.py (FastAPI server)
+        - run.py (CLI)
+        - scheduler.py
+        - readme_bot.py
+        - triage_bot.py
+        - dependency_bot.py
+        - personal_assistant.py
+        - repo_scanner.py
+        - llm_client.py
+        - github_client.py
+        - config.py
+        - CI/CD workflows
+        - Docker
+        - Tests
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: |
+        Please provide relevant environment details:
+        - OS: [e.g., Ubuntu 22.04, macOS 14, Windows 11]
+        - Python version: [e.g., 3.12.3]
+        - Deployment: [local, Docker, Fly.io, Railway, etc.]
+        - OpenRouter model: [e.g., meta-llama/llama-3.3-70b-instruct:free]
+      placeholder: |
+        OS: Ubuntu 22.04
+        Python: 3.12.3
+        Deployment: Docker
+        Model: meta-llama/llama-3.3-70b-instruct:free
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other information, configuration, or data that might help resolve the issue.
+      placeholder: |
+        - Config snippets (redact secrets!)
+        - Relevant log output
+        - Related PRs or issues
+    validations:
+      required: false

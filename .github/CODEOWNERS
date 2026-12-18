@@ -1,0 +1,52 @@
+# CODEOWNERS for Git-Repo-Caretaker
+# These users will be automatically requested for review when PRs modify matching files.
+
+# Global owners - all files
+* @ARtorias742
+
+# CI/CD and automation workflows
+/.github/workflows/ @ARtorias742
+/.github/dependabot.yml @ARtorias742
+/.github/CODEOWNERS @ARtorias742
+
+# Application code
+/git-repo-caretaker/app.py @ARtorias742
+/git-repo-caretaker/run.py @ARtorias742
+/git-repo-caretaker/scheduler.py @ARtorias742
+/git-repo-caretaker/config.py @ARtorias742
+
+# Core modules
+/git-repo-caretaker/llm_client.py @ARtorias742
+/git-repo-caretaker/github_client.py @ARtorias742
+/git-repo-caretaker/repo_scanner.py @ARtorias742
+
+# Bot implementations
+/git-repo-caretaker/readme_bot.py @ARtorias742
+/git-repo-caretaker/triage_bot.py @ARtorias742
+/git-repo-caretaker/dependency_bot.py @ARtorias742
+/git-repo-caretaker/personal_assistant.py @ARtorias742
+
+# Configuration and deployment
+/git-repo-caretaker/config.yaml @ARtorias742
+/git-repo-caretaker/requirements.txt @ARtorias742
+/git-repo-caretaker/requirements-dev.txt @ARtorias742
+/git-repo-caretaker/pyproject.toml @ARtorias742
+/git-repo-caretaker/Dockerfile @ARtorias742
+/git-repo-caretaker/docker-compose.yml @ARtorias742
+/git-repo-caretaker/.dockerignore @ARtorias742
+/git-repo-caretaker/.env.example @ARtorias742
+/git-repo-caretaker/.gitignore @ARtorias742
+
+# Tests
+/git-repo-caretaker/tests/ @ARtorias742
+/git-repo-caretaker/benchmarks/ @ARtorias742
+
+# Documentation (root level)
+/README.md @ARtorias742
+/AUDIT.md @ARtorias742
+/BENCHMARKS.md @ARtorias742
+/CHANGELOG.md @ARtorias742
+/CONTRIBUTING.md @ARtorias742
+/SECURITY.md @ARtorias742
+/REPO_UPGRADE_PLAN.md @ARtorias742
+/LICENSE @ARtorias742
