@@ -169,3 +169,9 @@ flowchart LR
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
 
 License: GPL-3.0-or-later (see [LICENSE](LICENSE)).
+
+---
+
+## License
+
+GPL-3.0-or-later — see [LICENSE](LICENSE).
