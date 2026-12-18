@@ -1,0 +1,6 @@
+Collecting prometheus_client
+  Downloading prometheus_client-0.27.0-py3-none-any.whl.metadata (2.0 kB)
+Downloading prometheus_client-0.27.0-py3-none-any.whl (68 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.5/68.5 kB 5.0 MB/s eta 0:00:00
+Installing collected packages: prometheus_client
+Successfully installed prometheus_client-0.27.0

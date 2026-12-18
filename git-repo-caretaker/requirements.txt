@@ -21,4 +21,7 @@ loguru>=0.7.2
 # Data
 sqlite-utils>=3.36
 
+# Metrics
+prometheus_client>=0.19.0
+
 # Dev / testing dependencies live in requirements-dev.txt (pytest, ruff, pytest-cov).
